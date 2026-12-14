@@ -162,9 +162,33 @@ if you prefer stability of deployment task.</p>
 <p>2-3.</p>
 <p>Open Qlty again and click [Projects] tab -&gt; Click [Add project] -&gt; Click [Add] button on the right of your created repository.</p>
 <p>3.</p>
+<p>Enable <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning">CodeQL default setup</a> on your created repository
+(requires a public repository, or GitHub Code Security for a private one).</p>
+<p>3-1.</p>
+<p>Open your created repository on GitHub and click [Settings] tab -&gt; [Advanced Security] in the sidebar.</p>
+<p>3-2.</p>
+<p>Click [Set up] on the right of [CodeQL analysis] -&gt; [Default] -&gt; [Enable CodeQL].</p>
+<p>4.</p>
+<p>Set up <a href="https://github.com/yukihiko-shinoda/reusable-workflow-dependabot-auto-merge#quickstart">Dependabot auto-merge</a> on your created repository.</p>
+<p>4-1.</p>
+<p>Click [Settings] tab -&gt; [General],
+then check [Allow merge commits] and [Allow auto-merge].</p>
+<p>4-2.</p>
+<p>Click [Settings] tab -&gt; [Rules] -&gt; [Rulesets], then create an active branch ruleset for the default branch
+which requires the status check <code>all-green</code> and requires branches to be up to date before merging.</p>
+<p>Complete this step before the following steps.
+Without required status checks, pull requests are merged immediately without waiting for CI.</p>
+<p>4-3.</p>
+<p>Install the GitHub App for auto-merge on your created repository.
+If you don't have it yet, see <a href="https://github.com/yukihiko-shinoda/reusable-workflow-dependabot-auto-merge#quickstart">Dependabot auto-merge</a> to create one.</p>
+<p>4-4.</p>
+<p>Click [Settings] tab -&gt; [Secrets and variables] -&gt; [Dependabot],
+then register <code>AUTO_MERGE_APP_CLIENT_ID</code> and <code>AUTO_MERGE_APP_PRIVATE_KEY</code>
+(Dependabot can't read the secrets for Actions).</p>
+<p>5.</p>
 <p>Issue API token at <a href="https://pypi.python.org/pypi">PyPI</a> and register into secret of your GitHub repository
 as name <code>pypi_password</code></p>
-<p>4.</p>
+<p>6.</p>
 <p>Create tag <code>v[0-9]+.[0-9]+.[0-9]+</code> and push to GitHub repository
 to deploy into <a href="https://pypi.python.org/pypi">PyPI</a>.</p>
 <p>Then, get your code on! 😎
@@ -217,5 +241,5 @@ Add your package dependencies to your <code>pyproject.toml</code> with <code>uv 
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-14 12:44:39.435377+00:00
+Build Date UTC : 2026-12-14 13:58:07.308327+00:00
 -->
