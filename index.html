@@ -107,11 +107,11 @@
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <p>This template focus following:</p>
 <ul>
-<li>Target Python version: 3.7 - 3.14</li>
+<li>Target Python version: 3.7 - 3.15</li>
 <li>Dependency tracking using <a href="https://pypi.org/project/uv/">uv</a></li>
 <li>Linting provided by both <a href="https://www.pylint.org/">pylint</a>, <a href="https://pypi.org/project/flake8/">flake8</a>, <a href="http://mypy-lang.org/">mypy</a> [executed by GitHub Actions]</li>
 <li>Formatting provided by <a href="https://pypi.org/project/docformatter/">Ruff</a> [checked by GitHub Actions]</li>
-<li>Analyzing complexity and maintainability provided by <a href="https://radon.readthedocs.io/en/latest/">radon</a>, <a href="https://pypi.org/project/xenon/">xenon</a> [checked by GitHub Actions]</li>
+<li>Analyzing complexity provided by <a href="https://docs.astral.sh/ruff/rules/complex-structure/">mccabe</a> rule of <a href="https://pypi.org/project/ruff/">Ruff</a> (max complexity: 5) [checked by GitHub Actions]</li>
 <li>All development tasks (lint, format, analyze, test, etc) excluding deployment wrapped up in a python CLI by <a href="http://www.pyinvoke.org/">invoke</a></li>
 <li>
 <p>Omit documentation workflows
@@ -137,7 +137,7 @@ for detail of templated values, see the <a href="docs/prompts.md">Prompts</a>.</
 <p>Then initialized project direcotry is created in current directory.</p>
 <h2 id="points-to-review-after-creating-initialized-project-directory">Points to review after creating initialized project directory<a class="headerlink" href="#points-to-review-after-creating-initialized-project-directory" title="Permanent link">&para;</a></h2>
 <p>1.
-Review support range if the one of your package is not Python 3.7 - 3.14</p>
+Review support range if the one of your package is not Python 3.7 - 3.15</p>
 <ul>
 <li>.github/workflows/test.yml</li>
 <li>pyproject.toml<ul>
@@ -217,5 +217,5 @@ Add your package dependencies to your <code>pyproject.toml</code> with <code>uv 
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-09-14 04:36:06.656711+00:00
+Build Date UTC : 2026-12-14 12:44:39.435377+00:00
 -->
